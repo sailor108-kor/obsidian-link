@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Obsidian</title>
+<body style="font-family:sans-serif;text-align:center;margin-top:18vh">
+<h2 id="n">Open in Obsidian</h2>
+<a id="a" style="display:inline-block;padding:16px 28px;border-radius:10px;background:#7c3aed;color:#fff;font-size:18px" hidden>Open in Obsidian</a>
+<script>
+var q=new URLSearchParams(location.hash.slice(1)),v=q.get("v"),f=q.get("f"),a=document.getElementById("a");
+if(v&&f){var u="obsidian://open?vault="+encodeURIComponent(v)+"&file="+encodeURIComponent(f);
+a.href=u;a.hidden=false;document.getElementById("n").textContent=f.split("/").pop();location.href=u}
+</script>
