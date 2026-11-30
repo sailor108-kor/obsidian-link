@@ -6,8 +6,12 @@
 <body style="font-family:sans-serif;text-align:center;margin-top:18vh">
 <h2 id="n">Open in Obsidian</h2>
 <a id="a" style="display:inline-block;padding:16px 28px;border-radius:10px;background:#7c3aed;color:#fff;font-size:18px" hidden>Open in Obsidian</a>
+<p><a id="b" style="color:#7c3aed" hidden>Try another way</a></p>
 <script>
-var q=new URLSearchParams(location.hash.slice(1)),v=q.get("v"),f=q.get("f"),a=document.getElementById("a");
-if(v&&f){var u="obsidian://open?vault="+encodeURIComponent(v)+"&file="+encodeURIComponent(f);
-a.href=u;a.hidden=false;document.getElementById("n").textContent=f.split("/").pop();location.href=u}
+var q=new URLSearchParams(location.hash.slice(1)),v=q.get("v"),f=q.get("f"),a=document.getElementById("a"),b=document.getElementById("b");
+if(v&&f){var p="vault="+encodeURIComponent(v)+"&file="+encodeURIComponent(f),u="obsidian://open?"+p;
+document.getElementById("n").textContent=f.split("/").pop();a.hidden=false;
+if(/Android/i.test(navigator.userAgent)){
+a.href="intent://open?"+p+"#Intent;scheme=obsidian;package=md.obsidian;end";b.href=u;b.hidden=false}
+else{a.href=u;location.href=u}}
 </script>
